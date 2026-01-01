@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maurits Dirks | Azure Platform Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .azure-gradient { background: linear-gradient(135deg, #0078d4 0%, #00188f 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .skill-tag { background: #f0f4f8; color: #005a9e; border: 1px solid #d1d9e0; }
+        
+        /* Promo Film Styles */
+        #promo-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1000;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .promo-slide {
+            display: none;
+            text-align: center;
+            animation: fadeInOut 4s forwards;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: scale(0.9); }
+            20% { opacity: 1; transform: scale(1); }
+            80% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0; transform: scale(1.1); }
+        }
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 leading-relaxed">
+
+    <!-- Promo Film Overlay -->
+    <div id="promo-overlay">
+        <div class="matrix-bg" id="matrix"></div>
+        
+        <div class="promo-slide" id="slide-1">
+            <h2 class="text-2xl font-light tracking-widest uppercase mb-4 opacity-70">De Transitie</h2>
+            <p class="text-5xl md:text-7xl font-bold">Van SharePoint Expert...</p>
+        </div>
+        
+        <div class="promo-slide" id="slide-2">
+            <h2 class="text-2xl font-light tracking-widest uppercase mb-4 opacity-70">De Toekomst</h2>
+            <p class="text-5xl md:text-7xl font-bold text-blue-400">Naar Azure Platform Engineer.</p>
+        </div>
+        
+        <div class="promo-slide" id="slide-3">
+            <h2 class="text-2xl font-light tracking-widest uppercase mb-4 opacity-70">Het Fundament</h2>
+            <p class="text-4xl md:text-6xl font-bold">Identity. Automation. Administration.</p>
+        </div>
+
+        <div class="promo-slide" id="slide-4">
+            <h2 class="text-2xl font-light tracking-widest uppercase mb-4 opacity-70">De Missie</h2>
+            <p class="text-4xl md:text-6xl font-bold italic text-blue-300">"Bouwen aan een fundament dat blijft."</p>
+        </div>
+
+        <div class="promo-slide" id="slide-5">
+            <p class="text-6xl md:text-8xl font-black mb-4">Maurits Dirks</p>
+            <p class="text-xl tracking-[0.5em] uppercase opacity-60">Azure Platform Engineer</p>
+        </div>
+
+        <button onclick="closePromo()" class="absolute top-10 right-10 text-white opacity-50 hover:opacity-100 transition">
+            <i class="fas fa-times text-2xl"></i> Sluit
+        </button>
+    </div>
+
+    <!-- Header / Hero Sectie -->
+    <header class="azure-gradient text-white py-20 px-6 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Maurits Dirks</h1>
+            <p class="text-xl md:text-2xl font-light opacity-90 mb-8">Azure Platform Engineer | Identity, Automation & Administration</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="startPromo()" class="bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-400 transition shadow-lg flex items-center">
+                    <i class="fas fa-play mr-2"></i> Speel Promo
+                </button>
+                <a href="#contact" class="bg-white text-blue-700 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition shadow-lg">Contact</a>
+                <a href="#ervaring" class="border border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-700 transition">Bekijk Ervaring</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Over Mij Sectie -->
+    <section class="py-16 px-6 max-w-4xl mx-auto">
+        <div class="glass-card p-8 rounded-2xl shadow-xl border border-gray-100">
+            <h2 class="text-3xl font-bold mb-6 text-blue-800">Professioneel Profiel</h2>
+            <p class="text-lg mb-6">
+                Ik ben werkzaam binnen het <strong>Cloud Competence Center (CCC)</strong> en het <strong>Cloud Platform Team (CPT)</strong> bij het COA. Mijn focus ligt op het transformeren van ad-hoc cloudbeheer naar een schaalbaar, technisch fundament door middel van automatisering en strakke governance.
+            </p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 bg-blue-50 rounded-xl">
+                    <i class="fas fa-fingerprint text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="font-bold mb-2">Identity</h3>
+                    <p class="text-sm">Specialisatie in Entra ID, App registrations en Service Principals als fundament van security.</p>
+                </div>
+                <div class="p-6 bg-blue-50 rounded-xl">
+                    <i class="fas fa-code text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="font-bold mb-2">Automation</h3>
+                    <p class="text-sm">Infrastructure as Code (Bicep) en PowerShell orchestration voor consistente uitrol.</p>
+                </div>
+                <div class="p-6 bg-blue-50 rounded-xl">
+                    <i class="fas fa-server text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="font-bold mb-2">Administration</h3>
+                    <p class="text-sm">Technisch beheer van Azure resources met een focus op stabiliteit en conformiteit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kernprincipes Sectie -->
+    <section class="bg-white py-16 px-6 border-y border-gray-100">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center">Engineering Kwaliteitsnormen</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="flex items-start">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg mr-4"><i class="fas fa-check"></i></div>
+                    <div>
+                        <h4 class="font-bold text-lg">Kwaliteit boven Kwantiteit</h4>
+                        <p class="text-gray-600">Focus op een robuuste 'Definition of Done'. Elke opgeleverde standaard is volledig gedocumenteerd en direct inzetbaar.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg mr-4"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h4 class="font-bold text-lg">Schaalbare Standaardisatie</h4>
+                        <p class="text-gray-600">Gebruik van modulaire Bicep-templates om complexe configuraties herhaalbaar en foutbestendig te maken.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ervaring Sectie -->
+    <section id="ervaring" class="py-16 px-6 max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold mb-10 text-blue-800">Ervaring</h2>
+        
+        <!-- Huidige Rol -->
+        <div class="relative border-l-2 border-blue-200 pl-8 pb-10">
+            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-600 shadow-[0_0_10px_rgba(37,99,235,0.5)]"></div>
+            <h3 class="text-xl font-bold">Azure Cloud Engineer</h3>
+            <p class="text-blue-600 font-semibold mb-2">COA (CCC / CPT) | dec 2024 - Heden</p>
+            <p class="text-gray-600 mb-4">Ontwikkeling van de Azure Platform Baseline. Verantwoordelijk voor identity lifecycle management en platform-automatisering binnen een Enterprise omgeving.</p>
+            <div class="flex flex-wrap gap-2">
+                <span class="skill-tag px-3 py-1 rounded text-sm">Bicep</span>
+                <span class="skill-tag px-3 py-1 rounded text-sm">PowerShell</span>
+                <span class="skill-tag px-3 py-1 rounded text-sm">Entra ID</span>
+                <span class="skill-tag px-3 py-1 rounded text-sm">AZ-104</span>
+            </div>
+        </div>
+
+        <!-- SharePoint Periode -->
+        <div class="relative border-l-2 border-blue-200 pl-8 pb-10">
+            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-400"></div>
+            <h3 class="text-xl font-bold">Sr. SharePoint Application Administrator</h3>
+            <p class="text-gray-500 font-semibold mb-2">COA | 2014 - 2024</p>
+            <p class="text-gray-600">Technisch beheer en uitvoering van grootschalige migraties (SharePoint 2013 naar 2019) en complexe applicatie-governance in de publieke sector.</p>
+        </div>
+
+        <!-- Consultancy Fundament -->
+        <div class="relative border-l-2 border-blue-200 pl-8 pb-10">
+            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-300"></div>
+            <h3 class="text-xl font-bold">IT Consultant (SharePoint & Microsoft)</h3>
+            <p class="text-gray-500 font-semibold mb-2">Sogeti & Capgemini | 2008 - 2014</p>
+            <p class="text-gray-600">Ruime ervaring opgebouwd in Microsoft-consultancy voor diverse grote organisaties. Verantwoordelijk voor technische implementaties, beheer en advies binnen het Microsoft-ecosysteem.</p>
+            <div class="flex flex-wrap gap-2 mt-2">
+                <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Public Sector</span>
+                <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">•</span>
+                <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Retail</span>
+                <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">•</span>
+                <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Finance</span>
+            </div>
+        </div>
+
+        <div class="text-center mt-10">
+            <p class="italic text-gray-500">Gedetailleerd CV beschikbaar op aanvraag.</p>
+        </div>
+    </section>
+
+    <!-- Contact Sectie -->
+    <footer id="contact" class="bg-gray-900 text-white py-16 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">Technisch fundament voor de cloud</h2>
+            <p class="mb-10 text-gray-400">Neem contact op voor expertise op het gebied van Azure Platform Engineering.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                <a href="https://www.linkedin.com/in/maurits-dirks-a2657219" target="_blank" class="flex items-center hover:text-blue-400 transition">
+                    <i class="fab fa-linkedin text-2xl mr-2"></i> LinkedIn
+                </a>
+                <div class="flex items-center text-gray-300">
+                    <i class="fas fa-phone text-2xl mr-2"></i> 06 415 118 21
+                </div>
+                <div class="flex items-center text-gray-300">
+                    <i class="fas fa-map-marker-alt text-2xl mr-2"></i> Zoetermeer
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-gray-800 text-sm text-gray-500">
+                &copy; 2026 Maurits Dirks. Focus op duurzame cloud-architectuur en technische kwaliteit.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function startPromo() {
+            const overlay = document.getElementById('promo-overlay');
+            overlay.style.display = 'flex';
+            
+            const slides = [
+                document.getElementById('slide-1'),
+                document.getElementById('slide-2'),
+                document.getElementById('slide-3'),
+                document.getElementById('slide-4'),
+                document.getElementById('slide-5')
+            ];
+
+            let current = 0;
+
+            function nextSlide() {
+                if (current > 0) slides[current - 1].style.display = 'none';
+                if (current < slides.length) {
+                    slides[current].style.display = 'block';
+                    current++;
+                    setTimeout(nextSlide, 4000);
+                } else {
+                    // Einde promo? We laten de laatste slide even staan.
+                }
+            }
+
+            nextSlide();
+        }
+
+        function closePromo() {
+            document.getElementById('promo-overlay').style.display = 'none';
+            // Reset slides
+            for(let i=1; i<=5; i++) {
+                document.getElementById('slide-' + i).style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
